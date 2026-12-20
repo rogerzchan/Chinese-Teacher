@@ -504,79 +504,93 @@ const PARTS = [
 },
 {
   title: "With relatives",
-  sub: "Family dinners and video calls. Your actual life — work, Helen, school, weekends — in casual Mandarin.",
+  sub: "Family dinners and video calls. Your actual life (work, Helen, school, weekends) in casual Mandarin.",
   stories: [
 {
-  t: "你是做啥的", tp: "nǐ shì zuò shá de", te: "Explaining your job to your uncle",
+  t: "最近忙啥", tp: "zuì jìn máng shá", te: "Explaining your job to your uncle",
   scene: "Family dinner. Your uncle wants to know what you actually do all day.",
   lines: [
-    ["uncle", "你|nǐ/现|xiàn/在|zài/做|zuò/什|shén/么|me/工|gōng/作|zuò/呢|ne/?|", "What are you doing for work these days?"],
-    ["you", "我|wǒ/在|zài/一|yì/家|jiā/金|jīn/融|róng/公|gōng/司|sī/做|zuò/数|shù/据|jù/,|/岗|gǎng/位|wèi/叫|jiào/数|shù/据|jù/科|kē/学|xué/家|jiā/。|", "I do data at a finance company — the title is data scientist."],
-    ["uncle", "数|shù/据|jù/科|kē/学|xué/家|jiā/?|/听|tīng/起|qǐ/来|lai/挺|tǐng/高|gāo/大|dà/上|shàng/的|de/。|", "Data scientist? Sounds fancy."],
-    ["you", "哈哈|hā hā/,|/其|qí/实|shí/就|jiù/是|shì/每|měi/天|tiān/跟|gēn/数|shù/据|jù/打|dǎ/交|jiāo/道|dào/,|/写|xiě/写|xie/代|dài/码|mǎ/。|", "Haha, really it's just dealing with data every day, writing code."],
-    ["uncle", "工|gōng/资|zī/怎|zěn/么|me/样|yàng/?|/在|zài/多|duō/伦|lún/多|duō/买|mǎi/房|fáng/够|gòu/吗|ma/?|", "How's the pay? Enough to buy a place in Toronto?"],
-    ["you", "还|hái/行|xíng/吧|ba/,|/正|zhèng/常|cháng/过|guò/日|rì/子|zi/没|méi/问|wèn/题|tí/。|/买|mǎi/房|fáng/还|hái/早|zǎo/呢|ne/。|", "It's fine, comfortable enough day to day. Buying a place is still a ways off."],
-    ["uncle", "慢|màn/慢|man/来|lái/,|/你|nǐ/们|men/年|nián/轻|qīng/人|rén/有|yǒu/的|de/是|shì/时|shí/间|jiān/。|", "Take your time. You young people have time on your side."]
+    ["uncle", "最近|zuì jìn/忙|máng/什么|shén me/呢|ne/?|", "So what've you been up to lately?"],
+    ["you", "还是|hái shi/老样子|lǎo yàng zi/,|/在|zài/一家|yì jiā/金融|jīn róng/公司|gōng sī/做|zuò/数据|shù jù/。|", "Same old. I do data at a finance company."],
+    ["uncle", "做|zuò/数据|shù jù/?|/具体|jù tǐ/干|gàn/啥|shá/的|de/?|", "Data? What does that actually mean?"],
+    ["you", "嗯|ǹg/…|/就是|jiù shì/整天|zhěng tiān/跟|gēn/数据|shù jù/打交道|dǎ jiāo dào/,|/写写|xiě xie/代码|dài mǎ/,|/做做|zuò zuo/报表|bào biǎo/。|", "Hmm… basically I deal with data all day. Write some code, make some reports."],
+    ["uncle", "听着|tīng zhe/挺|tǐng/高大上|gāo dà shàng/的|de/嘛|ma/。|", "Sounds pretty fancy."],
+    ["you", "哈哈|hā hā/,|/哪有|nǎ yǒu/,|/就是|jiù shì/打工|dǎ gōng/的|de/。|", "Haha, nah. I'm just a regular employee."],
+    ["uncle", "那|nà/工资|gōng zī/还行|hái xíng/吧|ba/?|/在|zài/多伦多|duō lún duō/买房|mǎi fáng/够不够|gòu bu gòu/?|", "Pay's alright though? Enough to buy a place in Toronto?"],
+    ["you", "还行|hái xíng/吧|ba/,|/过日子|guò rì zi/没问题|méi wèn tí/。|/买房|mǎi fáng/嘛|ma/…|/还早|hái zǎo/呢|ne/,|/哈哈|hā hā/。|", "It's fine, I get by. Buying a place though… that's a ways off, haha."],
+    ["uncle", "不急|bù jí/不急|bù jí/,|/慢慢来|màn man lái/。|", "No rush, no rush. Take your time."]
   ],
   notes: [
     ["做数据的", "zuò shù jù de", "\"I do data.\" The casual way to say you work in data."],
-    ["高大上", "gāo dà shàng", "\"Fancy / high-end.\" Short for 高端大气上档次. Relatives love this word."],
     ["打交道", "dǎ jiāo dào", "\"To deal with.\" 跟数据打交道 = work with data all day."],
+    ["高大上", "gāo dà shàng", "\"Fancy, high-end.\" Short for 高端大气上档次. Relatives love this word."],
+    ["哪有", "nǎ yǒu", "\"Nah, not really.\" The modest brush-off when someone compliments you."],
+    ["打工的", "dǎ gōng de", "\"Just a worker.\" Playing it down: anyone on a salary is 打工."],
     ["买房", "mǎi fáng", "\"Buy a place.\" The question every Chinese relative eventually asks."]
   ]
 },
 {
   t: "我女朋友", tp: "wǒ nǚ péng you", te: "Telling grandma about Helen",
-  scene: "Video call with grandma. She has one question and you know exactly what it is.",
+  scene: "Video call with grandma before the trip. She has one question and you know exactly what it is.",
   lines: [
-    ["grandma", "有|yǒu/女|nǚ/朋|péng/友|you/了|le/吗|ma/?|", "Do you have a girlfriend?"],
-    ["you", "有|yǒu/了|le/有|yǒu/了|le/。|/她|tā/叫|jiào/Helen|。|", "Yes, yes. Her name's Helen."],
-    ["grandma", "哪|nǎr/人|rén/啊|a/?|", "Where's she from?"],
-    ["you", "她|tā/是|shì/越|yuè/南|nán/人|rén/,|/但|dàn/从|cóng/小|xiǎo/在|zài/这|zhè/边|biān/长|zhǎng/大|dà/的|de/。|", "She's Vietnamese, but she grew up here."],
-    ["grandma", "做|zuò/什|shén/么|me/的|de/啊|a/?|", "What does she do?"],
-    ["you", "她|tā/做|zuò/销|xiāo/售|shòu/的|de/,|/卖|mài/太|tài/阳|yáng/能|néng/板|bǎn/。|/公|gōng/司|sī/在|zài/加|jiā/州|zhōu/,|/她|tā/在|zài/家|jiā/远|yuǎn/程|chéng/上|shàng/班|bān/。|", "She's in sales — solar panels. The company's in California, she works from home."],
-    ["grandma", "什|shén/么|me/时|shí/候|hou/带|dài/回|huí/来|lai/让|ràng/我|wǒ/见|jiàn/见|jian/?|", "When are you bringing her home so I can meet her?"],
-    ["you", "有|yǒu/机|jī/会|huì/肯|kěn/定|dìng/啊|a/!|", "Definitely, when we get the chance!"]
+    ["grandma", "有|yǒu/女朋友|nǚ péng you/了|le/没|méi/?|", "So, got a girlfriend yet?"],
+    ["you", "有啦|yǒu la/有啦|yǒu la/,|/她|tā/叫|jiào/Helen|/。|", "Yes, yes. Her name's Helen."],
+    ["grandma", "哎呀|āi yā/,|/好|hǎo/啊|a/!|/哪里|nǎ li/人|rén/啊|a/?|", "Oh, wonderful! Where's she from?"],
+    ["you", "越南|yuè nán/人|rén/,|/不过|bú guò/从小|cóng xiǎo/在|zài/加拿大|jiā ná dà/长大|zhǎng dà/的|de/。|", "Vietnamese, but she grew up in Canada."],
+    ["grandma", "那|nà/她|tā/做|zuò/什么|shén me/工作|gōng zuò/的|de/?|", "And what does she do?"],
+    ["you", "她|tā/做|zuò/销售|xiāo shòu/的|de/,|/卖|mài/太阳能板|tài yáng néng bǎn/。|", "She's in sales. Solar panels."],
+    ["grandma", "做|zuò/销售|xiāo shòu/啊|a/?|/那|nà/肯定|kěn dìng/很|hěn/会|huì/说话|shuō huà/吧|ba/。|", "Sales? Then she must be a good talker."],
+    ["you", "对|duì/啊|a/,|/比|bǐ/我|wǒ/能说|néng shuō/多了|duō le/,|/哈哈|hā hā/。|", "Oh yeah, way better than me, haha."],
+    ["you", "她|tā/公司|gōng sī/在|zài/加州|jiā zhōu/,|/不过|bú guò/她|tā/在家|zài jiā/上班|shàng bān/,|/挺|tǐng/自由|zì yóu/的|de/。|", "Her company's in California, but she works from home, so it's pretty flexible."],
+    ["grandma", "那|nà/挺好|tǐng hǎo/。|/什么时候|shén me shí hou/带|dài/她|tā/来|lái/给|gěi/我|wǒ/看看|kàn kan/?|", "That's nice. So when are you bringing her to meet me?"],
+    ["you", "这次|zhè cì/就|jiù/带|dài/她|tā/来|lái/!|/月底|yuè dǐ/到|dào/佛山|fó shān/。|", "This trip! We'll be in Foshan at the end of the month."],
+    ["grandma", "真的|zhēn de/啊|a/?|/那|nà/我|wǒ/要|yào/做|zuò/一大桌|yí dà zhuō/菜|cài/!|", "Really? Then I'm cooking a huge spread!"]
   ],
   notes: [
-    ["越南", "yuè nán", "Vietnam. 越南人 = a Vietnamese person."],
+    ["有啦", "yǒu la", "\"Yes, I do.\" 啦 makes it light and playful, like brushing the question off."],
+    ["越南人", "yuè nán rén", "A Vietnamese person. 越南 = Vietnam."],
+    ["做销售", "zuò xiāo shòu", "\"Work in sales.\" 她做销售的 = she's in sales."],
     ["太阳能板", "tài yáng néng bǎn", "Solar panels. 太阳能 = solar energy."],
-    ["远程上班", "yuǎn chéng shàng bān", "\"Working remotely.\" 在家上班 (work from home) is just as common."],
-    ["带回来", "dài huí lai", "\"Bring home to meet the family.\" The milestone verb for introducing a partner."]
+    ["会说话 / 能说", "huì shuō huà / néng shuō", "\"Good with words\" / \"can really talk.\" What everyone assumes about salespeople."],
+    ["在家上班", "zài jiā shàng bān", "\"Work from home.\" 远程上班 (yuǎn chéng) means remote, and sounds a bit more formal."],
+    ["一大桌菜", "yí dà zhuō cài", "\"A whole table of food.\" How grandmas show love."]
   ]
 },
 {
   t: "读的啥专业", tp: "dú de shá zhuān yè", te: "Explaining your degrees",
   scene: "Same dinner. Your uncle's friend wants the full education rundown.",
   lines: [
-    ["auntie", "你|nǐ/在|zài/哪|nǎr/读|dú/的|de/书|shū/啊|a/?|", "Where did you go to school?"],
-    ["you", "本|běn/科|kē/读|dú/的|de/健|jiàn/康|kāng/方|fāng/面|miàn/的|de/,|/硕|shuò/士|shì/在|zài/滑|huá/铁|tiě/卢|lú/读|dú/的|de/工|gōng/程|chéng/。|", "My bachelor's was in health, and I did my master's in engineering at Waterloo."],
-    ["auntie", "滑|huá/铁|tiě/卢|lú/不|bú/错|cuò/啊|a/!|/工|gōng/程|chéng/读|dú/出|chū/来|lai/好|hǎo/找|zhǎo/工|gōng/作|zuò/。|", "Waterloo's great! Engineering grads find jobs easily."],
-    ["you", "还|hái/行|xíng/吧|ba/。|/其|qí/实|shí/我|wǒ/本|běn/科|kē/跟|gēn/现|xiàn/在|zài/做|zuò/的|de/也|yě/不|bù/太|tài/一|yí/样|yàng/,|/都|dōu/是|shì/后|hòu/来|lái/自|zì/己|jǐ/学|xué/的|de/。|", "It's alright. Honestly my bachelor's isn't really related to what I do now — I picked most of it up myself."],
-    ["auntie", "那|nà/你|nǐ/还|hái/挺|tǐng/能|néng/折|zhē/腾|teng/的|de/。|", "Well, you're resourceful then."]
+    ["auntie", "你|nǐ/在|zài/哪|nǎr/读|dú/的|de/书|shū/啊|a/?|", "So where'd you go to school?"],
+    ["you", "本科|běn kē/读|dú/的|de/是|shì/健康|jiàn kāng/方面|fāng miàn/的|de/,|/后来|hòu lái/去|qù/滑铁卢|huá tiě lú/读|dú/了|le/个|ge/工程|gōng chéng/硕士|shuò shì/。|", "Undergrad was in health, then I did an engineering master's at Waterloo."],
+    ["auntie", "滑铁卢|huá tiě lú/!|/那|nà/很|hěn/厉害|lì hai/啊|a/。|", "Waterloo! That's impressive."],
+    ["you", "还好|hái hǎo/啦|la/。|/其实|qí shí/我|wǒ/现在|xiàn zài/做|zuò/的|de/跟|gēn/本科|běn kē/没啥|méi shá/关系|guān xi/,|/好多|hǎo duō/都是|dōu shì/自己|zì jǐ/学|xué/的|de/。|", "Eh, it's okay. Honestly, what I do now has nothing to do with undergrad. I taught myself a lot of it."],
+    ["auntie", "那|nà/你|nǐ/挺|tǐng/能|néng/折腾|zhē teng/的|de/嘛|ma/。|", "Well, you sure like to hustle."],
+    ["you", "哈哈|hā hā/,|/瞎折腾|xiā zhē teng/呗|bei/。|", "Haha, just figuring it out as I go."]
   ],
   notes: [
     ["滑铁卢", "huá tiě lú", "University of Waterloo. Students just call it 滑大 (huá dà)."],
     ["本科 / 硕士", "běn kē / shuò shì", "Bachelor's / master's degree. 博士 (bó shì) is PhD."],
-    ["读出来", "dú chū lai", "\"To graduate and come out the other side.\" 读出来好找工作."],
-    ["折腾", "zhē teng", "\"To hustle / throw yourself into things.\" 能折腾 = resourceful, makes things happen."]
+    ["厉害", "lì hai", "\"Impressive, awesome.\" The go-to compliment. Answer with 还好啦."],
+    ["没啥关系", "méi shá guān xi", "\"Not really related.\" 啥 is the casual 什么."],
+    ["折腾", "zhē teng", "\"To hustle, keep trying things.\" 能折腾 = makes things happen. 瞎折腾 = just messing around (modest)."]
   ]
 },
 {
   t: "平时玩啥", tp: "píng shí wán shá", te: "What you do for fun",
   scene: "Chilling with your cousin. He wants to know what you do when you're not working.",
   lines: [
-    ["cousin", "你|nǐ/平|píng/时|shí/下|xià/班|bān/都|dōu/干|gàn/啥|shá/啊|a/?|", "What do you do after work?"],
-    ["you", "打|dǎ/排|pái/球|qiú/啊|a/!|/我|wǒ/每|měi/周|zhōu/都|dōu/训|xùn/练|liàn/,|/还|hái/参|cān/加|jiā/了|le/个|ge/联|lián/赛|sài/。|", "Volleyball! I train every week and I'm in a league."],
-    ["cousin", "可|kě/以|yǐ/啊|a/!|/你|nǐ/还|hái/拍|pāi/视|shì/频|pín/是|shì/吧|ba/?|", "Nice! And you make videos too, right?"],
-    ["you", "对|duì/,|/做|zuò/点|diǎnr/投|tóu/资|zī/方|fāng/面|miàn/的|de/短|duǎn/视|shì/频|pín/,|/一|yì/周|zhōu/发|fā/好|hǎo/几|jǐ/条|tiáo/。|", "Yeah — short videos about investing. I post several a week."],
-    ["cousin", "你|nǐ/这|zhè/业|yè/余|yú/生|shēng/活|huó/比|bǐ/上|shàng/班|bān/还|hái/忙|máng/。|", "Your free time sounds busier than work."],
-    ["you", "哈哈|hā hā/哈|hā/,|/瞎|xiā/忙|máng/呗|bei/。|", "Haha, just keeping myself busy."]
+    ["cousin", "你|nǐ/下班|xià bān/一般|yì bān/干嘛|gàn má/?|", "What do you usually do after work?"],
+    ["you", "打|dǎ/排球|pái qiú/!|/一周|yì zhōu/练|liàn/好几次|hǎo jǐ cì/,|/还|hái/参加|cān jiā/了|le/个|ge/联赛|lián sài/。|", "Volleyball! I practise a few times a week, and I'm in a league."],
+    ["cousin", "哇|wā/,|/可以|kě yǐ/啊|a/!|/你|nǐ/是不是|shì bu shì/还|hái/在|zài/拍|pāi/视频|shì pín/?|", "Whoa, nice! Aren't you making videos too?"],
+    ["you", "对|duì/,|/拍|pāi/点|diǎnr/投资|tóu zī/的|de/短视频|duǎn shì pín/,|/一周|yì zhōu/发|fā/几条|jǐ tiáo/。|", "Yeah, little videos about investing. I post a few a week."],
+    ["cousin", "你|nǐ/这|zhè/下班|xià bān/比|bǐ/上班|shàng bān/还|hái/忙|máng/啊|a/。|", "Dude, you're busier after work than at work."],
+    ["you", "哈哈|hā hā/,|/还真是|hái zhēn shì/,|/瞎忙|xiā máng/呗|bei/。|", "Haha, honestly true. Just keeping busy."]
   ],
   notes: [
+    ["干嘛", "gàn má", "\"Do what.\" Casual for 做什么. 你干嘛呢 = what are you up to."],
     ["联赛", "lián sài", "A league. 参加联赛 = to play in a league."],
-    ["短视频", "duǎn shì pín", "Short-form video — TikTok, Reels, Shorts."],
-    ["业余生活", "yè yú shēng huó", "Life outside work. 业余 = spare time / amateur."],
+    ["可以啊", "kě yǐ a", "\"Nice, not bad!\" Casual praise between friends."],
+    ["短视频", "duǎn shì pín", "Short-form video: TikTok, Reels, Shorts."],
     ["瞎忙", "xiā máng", "\"Busy with random stuff.\" Self-deprecating and very casual."]
   ]
 }
