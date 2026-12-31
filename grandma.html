@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Grandma — Mandarin Questions</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --faint: #9a9a9a;
+    --rule: #e3e0d8;
+    --paper: #fdfcf9;
+    --accent: #b4401f;
+    --note-bg: #f6f3ec;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px 24px 80px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Charter", "Georgia", serif;
+    line-height: 1.6;
+  }
+
+  .sheet { max-width: 720px; margin: 0 auto; }
+
+  header.masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  header.masthead h1 {
+    font-size: 30px;
+    margin: 0 0 6px;
+    letter-spacing: -0.4px;
+  }
+  header.masthead p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover { color: var(--ink); }
+
+  .howto {
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--note-bg);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 22px 0 28px;
+  }
+  .howto b { color: var(--ink); }
+  .howto ul { margin: 8px 0 0; padding-left: 18px; }
+  .howto li { margin: 4px 0; }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .controls button {
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    padding: 6px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .controls button.on { background: var(--ink); color: var(--paper); }
+  .controls button:hover { opacity: 0.75; }
+
+  .card {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .card .label {
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .card .zh {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 27px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .card .pin {
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .card .en {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .listen {
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    padding: 9px 20px;
+    border: 1px solid var(--ink);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .listen:hover { opacity: 0.75; }
+  .listen.playing { background: var(--ink); color: var(--paper); }
+  .follow {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+  .follow .flabel {
+    font-family: system-ui, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .follow .zh { font-size: 21px; }
+  .follow .en { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<a class="back" href="index.html">← Back to conversations</a>
+
+<header class="masthead">
+  <h1>For Grandma</h1>
+  <p>Questions to ask 奶奶 on video, in Mandarin. Tap Listen, hear it, say it back.</p>
+</header>
+
+<div class="howto">
+  <b>Before you film:</b>
+  <ul>
+    <li>Pick 4 or 5 questions so it doesn't tire her out. The dad question and the last one are the keepers.</li>
+    <li>Film near a window, let her take her time, and don't rush the silences.</li>
+  </ul>
+</div>
+
+<div class="controls">
+  <button id="btn-slow" class="on">Slow</button>
+  <button id="btn-normal">Normal speed</button>
+</div>
+
+<main id="out"></main>
+
+</div>
+
+<script>
+const LINES = [
+  {
+    label: "Start with this",
+    zh: "奶奶，我想问你几个问题，拍下来，以后给我孩子看。我们慢慢聊，不着急。",
+    pin: "Nǎinai, wǒ xiǎng wèn nǐ jǐ gè wèntí, pāi xiàlái, yǐhòu gěi wǒ háizi kàn. Wǒmen mànman liáo, bù zháojí.",
+    en: "Grandma, I want to ask you a few questions and film it to show my kids one day. We'll take our time, no rush."
+  },
+  {
+    label: "Question 1 — when she was young",
+    zh: "你小时候的生活是什么样的？",
+    pin: "Nǐ xiǎoshíhou de shēnghuó shì shénme yàng de?",
+    en: "What was your life like when you were young?",
+    follow: {
+      zh: "那时候，你最喜欢做什么？",
+      pin: "Nà shíhou, nǐ zuì xǐhuan zuò shénme?",
+      en: "Back then, what did you love doing most?"
+    }
+  },
+  {
+    label: "Question 2 — meeting Grandpa",
+    zh: "后来，你和爷爷是怎么认识的？",
+    pin: "Hòulái, nǐ hé yéye shì zěnme rènshi de?",
+    en: "Later on, how did you and Grandpa meet?",
+    follow: {
+      zh: "爷爷年轻的时候是什么样的？",
+      pin: "Yéye niánqīng de shíhou shì shénme yàng de?",
+      en: "What was Grandpa like when he was young?"
+    }
+  },
+  {
+    label: "Question 3 — your dad, the keeper",
+    zh: "那我爸爸呢？他小时候是什么样的？调皮吗？",
+    pin: "Nà wǒ bàba ne? Tā xiǎoshíhou shì shénme yàng de? Tiáopí ma?",
+    en: "And my dad? What was he like as a little boy? Was he naughty?",
+    follow: {
+      zh: "他小时候听话吗？",
+      pin: "Tā xiǎoshíhou tīnghuà ma?",
+      en: "Was he well-behaved?"
+    }
+  },
+  {
+    label: "Question 4 — a funny story",
+    zh: "给我讲一个我爸爸小时候好笑的故事吧。",
+    pin: "Gěi wǒ jiǎng yí gè wǒ bàba xiǎoshíhou hǎoxiào de gùshi ba.",
+    en: "Tell me a funny story about my dad when he was little."
+  },
+  {
+    label: "Question 5 — family cooking",
+    zh: "你最喜欢做哪道菜给家里人吃？",
+    pin: "Nǐ zuì xǐhuan zuò nǎ dào cài gěi jiālǐ rén chī?",
+    en: "What do you love cooking for the family?",
+    follow: {
+      zh: "这道菜是谁教你的？",
+      pin: "Zhè dào cài shì shéi jiāo nǐ de?",
+      en: "Who taught you to make it?"
+    }
+  },
+  {
+    label: "Question 6 — happiest memory",
+    zh: "你人生中最开心的回忆是什么？",
+    pin: "Nǐ rénshēng zhōng zuì kāixīn de huíyì shì shénme?",
+    en: "What's your happiest memory?"
+  },
+  {
+    label: "Question 7 — for the great-grandkids",
+    zh: "你希望你的曾孙记住什么？",
+    pin: "Nǐ xīwàng nǐ de zēngsūn jìzhù shénme?",
+    en: "What do you hope your great-grandkids remember?"
+  },
+  {
+    label: "Question 8 — end with this",
+    zh: "最后，你有什么话想直接对他们说？",
+    pin: "Zuìhòu, nǐ yǒu shénme huà xiǎng zhíjiē duì tāmen shuō?",
+    en: "Finally, is there something you'd like to say directly to them?"
+  },
+  {
+    label: "While she talks",
+    zh: "嗯，我在听。真的吗？然后呢？",
+    pin: "Ǹg, wǒ zài tīng. Zhēn de ma? Ránhòu ne?",
+    en: "Mm, I'm listening. Really? And then what? — little phrases to keep her going."
+  },
+  {
+    label: "Finish with this",
+    zh: "谢谢你，奶奶。我爱你。",
+    pin: "Xièxie nǐ, nǎinai. Wǒ ài nǐ.",
+    en: "Thank you, Grandma. I love you."
+  }
+];
+
+const speaker = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
+
+document.getElementById("out").innerHTML = LINES.map(l => `
+  <section class="card">
+    <div class="label">${l.label}</div>
+    <div class="zh">${l.zh}</div>
+    <div class="pin">${l.pin}</div>
+    <div class="en">${l.en}</div>
+    <button class="listen" data-text="${l.zh}" onclick="say(this)">${speaker} Listen</button>
+    ${l.follow ? `
+    <div class="follow">
+      <div class="flabel">If she wants to say more</div>
+      <div class="zh">${l.follow.zh}</div>
+      <div class="pin">${l.follow.pin}</div>
+      <div class="en">${l.follow.en}</div>
+      <button class="listen" data-text="${l.follow.zh}" onclick="say(this)">${speaker} Listen</button>
+    </div>` : ""}
+  </section>`).join("");
+
+let rate = 0.8;
+const btnSlow = document.getElementById("btn-slow");
+const btnNormal = document.getElementById("btn-normal");
+btnSlow.onclick = () => { rate = 0.8; btnSlow.classList.add("on"); btnNormal.classList.remove("on"); };
+btnNormal.onclick = () => { rate = 0.95; btnNormal.classList.add("on"); btnSlow.classList.remove("on"); };
+
+function mandarinVoice() {
+  const voices = speechSynthesis.getVoices();
+  return voices.find(v => v.lang && v.lang.toLowerCase() === "zh-cn")
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh"))
+      || null;
+}
+
+function say(btn) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(btn.getAttribute("data-text"));
+    u.lang = "zh-CN";
+    const voice = mandarinVoice();
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    document.querySelectorAll(".listen.playing").forEach(b => b.classList.remove("playing"));
+    btn.classList.add("playing");
+    u.onend = u.onerror = () => btn.classList.remove("playing");
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* iOS loads voices asynchronously; warm the list up */
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
