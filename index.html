@@ -341,6 +341,7 @@ let n = 0;
 const contents = `
   <nav class="contents">
     ${PARTS.map((p, i) => `<a class="tab" href="#part-${i + 1}">Part ${i + 1}: ${p.title}<span class="count">${p.stories.length}</span></a>`).join("")}
+    <a class="tab" href="grandma.html">For Grandma</a>
   </nav>`;
 
 document.getElementById("out").innerHTML = contents + PARTS.map((p, i) => `
